@@ -1,0 +1,75 @@
+# ==============================================================================
+# de10_lite_e4_spi.qsf — Quartus Prime Lite Assignments for DE10-Lite (MAX 10)
+# Phase 1: 30 MHz Adafruit FT232H SPI on JP1 Pins 1..4 (3.3-V LVTTL)
+# ==============================================================================
+set_global_assignment -name FAMILY "MAX 10"
+set_global_assignment -name DEVICE 10M50DAF484C7G
+set_global_assignment -name TOP_LEVEL_ENTITY de10_lite_e4_top
+
+# Clock & Reset
+set_location_assignment PIN_P11 -to MAX10_CLK1_50
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to MAX10_CLK1_50
+set_location_assignment PIN_B8  -to KEY[0]
+set_location_assignment PIN_A7  -to KEY[1]
+set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to KEY[0]
+set_instance_assignment -name IO_STANDARD "3.3 V SCHMITT TRIGGER" -to KEY[1]
+
+# Status LEDs LEDR[9:0]
+set_location_assignment PIN_A8  -to LEDR[0]
+set_location_assignment PIN_A9  -to LEDR[1]
+set_location_assignment PIN_A10 -to LEDR[2]
+set_location_assignment PIN_B10 -to LEDR[3]
+set_location_assignment PIN_D13 -to LEDR[4]
+set_location_assignment PIN_C13 -to LEDR[5]
+set_location_assignment PIN_E14 -to LEDR[6]
+set_location_assignment PIN_D14 -to LEDR[7]
+set_location_assignment PIN_A11 -to LEDR[8]
+set_location_assignment PIN_B11 -to LEDR[9]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[8]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[9]
+
+# Phase 1: 30 MHz SPI Bridge (5 wires: D0..D3 + GND on JP1 Pin 12; NO 5V!)
+set_location_assignment PIN_V10 -to SPI_SCK
+set_location_assignment PIN_W10 -to SPI_MOSI
+set_location_assignment PIN_V9  -to SPI_MISO
+set_location_assignment PIN_W9  -to SPI_CS_N
+
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SPI_SCK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SPI_MOSI
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SPI_MISO
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to SPI_CS_N
+
+set_instance_assignment -name GLOBAL_SIGNAL "GLOBAL CLOCK" -to SPI_SCK
+set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to SPI_MISO
+set_instance_assignment -name CURRENT_STRENGTH_NEW "8MA" -to SPI_MISO
+set_instance_assignment -name WEAK_PULL_UP_RESISTOR ON -to SPI_CS_N
+
+# ==============================================================================
+# Phase 2 (Uncomment when migrating to 60 MHz FT245 Synchronous FIFO):
+# ==============================================================================
+# set_location_assignment PIN_V10  -to ft_data[0]
+# set_location_assignment PIN_W10  -to ft_data[1]
+# set_location_assignment PIN_V9   -to ft_data[2]
+# set_location_assignment PIN_W9   -to ft_data[3]
+# set_location_assignment PIN_V8   -to ft_data[4]
+# set_location_assignment PIN_W8   -to ft_data[5]
+# set_location_assignment PIN_V7   -to ft_data[6]
+# set_location_assignment PIN_W7   -to ft_data[7]
+# set_location_assignment PIN_W6   -to ft_rxf_n
+# set_location_assignment PIN_V5   -to ft_txe_n
+# set_location_assignment PIN_W5   -to ft_rd_n
+# set_location_assignment PIN_AA15 -to ft_wr_n
+# set_location_assignment PIN_AA14 -to ft_siwu_n
+# set_location_assignment PIN_W13  -to ft_clkout
+# set_location_assignment PIN_W12  -to ft_oe_n
+# set_instance_assignment -name GLOBAL_SIGNAL "GLOBAL CLOCK" -to ft_clkout
+# set_instance_assignment -name FAST_INPUT_REGISTER ON  -to ft_data[*]
+# set_instance_assignment -name FAST_OUTPUT_REGISTER ON -to ft_data[*]

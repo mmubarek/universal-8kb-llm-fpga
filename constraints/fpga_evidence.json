@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "board": "Terasic DE10-Lite",
+  "family": "MAX 10",
+  "device": "10M50DAF484C7G",
+  "top_module": "de10_lite_e4_top",
+  "compile_ok": true,
+  "return_code": 0,
+  "duration_s": 38.41,
+  "rtl_files": [
+    {
+      "name": "de10_lite_e4_top.sv",
+      "sha256": "b36728c28ec4a47dfc23b8043a49584023c57bbbfe50afaf606ff48889c261d1"
+    },
+    {
+      "name": "ft232h_spi_bridge.sv",
+      "sha256": "93c0c93763c19cc8ec6c44192be8cec75d2e761c2563df86e36a2e609c68e1bf"
+    },
+    {
+      "name": "e4_lut_gemm_core.sv",
+      "sha256": "34c92df2b16d128487cbc7814136cb46e28ed7429b0447eda4262b30aed9c085"
+    }
+  ],
+  "sof_file": "/home/mub/flask/eda_v2/experimental/fpga_de10_lite/build/de10_lite_e4_top/output_files/de10_lite_e4_top.sof",
+  "sof_bytes": 3216579,
+  "sof_sha256": "c625e6d61c1d48d4964b0506055e1f3dc0eb584a97019ee241a76dcaa44a16d9",
+  "fitter": {
+    "logic_elements": 2481,
+    "logic_elements_total": 49760,
+    "logic_elements_pct": 5,
+    "registers": 1632,
+    "pins": 17,
+    "pins_total": 360,
+    "memory_bits": 618496,
+    "memory_bits_total": 1677312,
+    "dsp_9bit_elements": 8,
+    "dsp_9bit_total": 288,
+    "plls": 0
+  },
+  "timing": {
+    "fmax_mhz": 57.41,
+    "fmax_corners": [
+      {
+        "corner": "Slow 1200mV 85C Model Fmax Summary",
+        "clock": "clk_50",
+        "fmax_mhz": 57.41
+      },
+      {
+        "corner": "Slow 1200mV 85C Model Fmax Summary",
+        "clock": "spi_sck",
+        "fmax_mhz": 90.35
+      },
+      {
+        "corner": "Slow 1200mV 0C Model Fmax Summary",
+        "clock": "clk_50",
+        "fmax_mhz": 62.79
+      },
+      {
+        "corner": "Slow 1200mV 0C Model Fmax Summary",
+        "clock": "spi_sck",
+        "fmax_mhz": 96.97
+      }
+    ],
+    "worst_setup_slack_ns": null,
+    "worst_hold_slack_ns": null,
+    "timing_met": true
+  }
+}

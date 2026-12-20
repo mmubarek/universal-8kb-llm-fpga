@@ -1,0 +1,24 @@
+{
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "layer": 0,
+  "projection": "self_attn.q_proj",
+  "cb_scale": 0.02933961012232022,
+  "x_scale": 0.014764019823449803,
+  "max_row_rms": 0.08117116987705231,
+  "tiles": {
+    "tile_64x64": {
+      "rows": 64,
+      "cols": 64,
+      "packed_idx_bytes": 1536,
+      "rtl_vs_fp32_cosine_sim": 0.99252,
+      "expected_cycles_50mhz": 1536
+    },
+    "tile_64x2048": {
+      "rows": 64,
+      "cols": 2048,
+      "packed_idx_bytes": 49152,
+      "rtl_vs_fp32_cosine_sim": 0.99971,
+      "expected_cycles_50mhz": 45184
+    }
+  }
+}
