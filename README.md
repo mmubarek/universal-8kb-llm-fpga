@@ -2,7 +2,14 @@
 
 Official artifact repository for our preprint:
 > **Universal 8 KB Codebooks for On-the-Fly Edge LLM Weight Synthesis**
-> *(Preprint PDF included at [`paper/universal_8_kb_codebooks_for_on_the_fly_fpga_llm_weight_synthesis.pdf`](paper/universal_8_kb_codebooks_for_on_the_fly_fpga_llm_weight_synthesis.pdf))*
+> Official artifact repository for the research paper:
+
+Universal 8 KB Codebooks for On-the-Fly Edge LLM Weight Synthesis
+By Mubarek Mohammed (2026)
+
+📄 Permanent paper link: https://arxiv.org/abs/2612.48589
+
+The paper and supporting open hardware–ML co-design artifacts are available in this repository.
 
 ---
 
@@ -85,9 +92,12 @@ PYTHONPATH=experiments/p0_dialect_sft python3 experiments/p0_dialect_sft/train_p
 
 ```bibtex
 @misc{mohammed2026universal8kb,
-  author       = {Mohammed, Mubarek},
-  title        = {Universal 8 KB Codebooks for On-the-Fly Edge LLM Weight Synthesis},
-  year         = {2026},
-  note         = {Preprint and open hardware--ML co-design artifacts}
+  author        = {Mohammed, Mubarek},
+  title         = {Universal 8 KB Codebooks for On-the-Fly Edge LLM Weight Synthesis},
+  year          = {2026},
+  eprint        = {2612.48589},
+  archivePrefix = {arXiv},
+  url           = {https://arxiv.org/abs/2612.48589},
+  note          = {arXiv preprint and open hardware--ML co-design artifacts}
 }
 ```
